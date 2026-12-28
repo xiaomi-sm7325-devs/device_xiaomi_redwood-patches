@@ -1,0 +1,32 @@
+From 7385606d70c0effce0f53a9fb8b57f8f1b110d0f Mon Sep 17 00:00:00 2001
+From: suvojeet-sengupta <suvojitsengupta21@gmail.com>
+Date: Mon, 28 Dec 2026 08:05:23 +0530
+Subject: [PATCH] gui: Don't log an error while a buffer isn't free yet
+
+Codec2 polls dequeueBuffer every 10 ms while the display still holds all
+buffers. Each try ends in TIMED_OUT or INVALID_OPERATION and logged an
+error, thousands of them during one video. The 1.0 version already keeps
+quiet about WOULD_BLOCK; do the same here for these.
+---
+ libs/gui/bufferqueue/2.0/Surface2HGraphicBufferProducer.cpp | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/libs/gui/bufferqueue/2.0/Surface2HGraphicBufferProducer.cpp b/libs/gui/bufferqueue/2.0/Surface2HGraphicBufferProducer.cpp
+index 80c96b8..fd010b3 100644
+--- a/libs/gui/bufferqueue/2.0/Surface2HGraphicBufferProducer.cpp
++++ b/libs/gui/bufferqueue/2.0/Surface2HGraphicBufferProducer.cpp
+@@ -298,7 +298,10 @@ Return<void> Surface2HGraphicBufferProducer::dequeueBuffer(DequeueBufferInput co
+     bool statusConverted = b2h(status, &hStatus);
+ 
+     if (status != NO_ERROR) {
+-        ALOGE("Surface2HGraphicBufferProducer::dequeueBuffer dequeue failed: %d", status);
++        // No free buffer yet: the caller polls until the consumer returns one
++        if (status != WOULD_BLOCK && status != TIMED_OUT && status != INVALID_OPERATION) {
++            ALOGE("Surface2HGraphicBufferProducer::dequeueBuffer dequeue failed: %d", status);
++        }
+         _hidl_cb(statusConverted ? hStatus : HStatus::UNKNOWN_ERROR, -1, DequeueBufferOutput{});
+         return {};
+     }
+-- 
+2.56.1
+

@@ -17,6 +17,8 @@ nothing to apply by hand, and patches already applied are skipped.
 - `common/` holds fixes
   - `build/blueprint`: stops writing the Siso-only `remote_enabled` rule
     variable, which older ninja builds (ServerHive's `/opt/ninja`) reject.
+  - `frameworks/native`: stops logging an error each time a video decoder
+    finds no free buffer yet and tries again.
   - `hardware/xiaomi`: drops RemoteButtons. LineageOS moved its common code
     to `device/lineage/atv`, which PixelOS doesn't sync, so soong stops on
     the missing namespace; redwood never ships the TV remote app anyway.
