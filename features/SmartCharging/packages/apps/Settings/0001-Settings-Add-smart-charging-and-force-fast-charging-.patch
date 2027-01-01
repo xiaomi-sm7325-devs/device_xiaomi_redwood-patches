@@ -1,4 +1,4 @@
-From b807e5c2de826fc8429fe0a40199a808f77b2692 Mon Sep 17 00:00:00 2001
+From 26d34c7ec9fcd587dcacbe36b89ea03d150799de Mon Sep 17 00:00:00 2001
 From: suvojeet-sengupta <suvojitsengupta21@gmail.com>
 Date: Fri, 27 Nov 2026 17:26:44 +0000
 Subject: [PATCH] Settings: Add smart charging and force fast charging switches
@@ -40,29 +40,29 @@ index 6c946cf..ec49fdf 100644
      <string name="network_traffic_title">Network traffic indicator</string>
      <string name="network_traffic_state_summary">Show network speed in the status bar</string>
 diff --git a/res/xml/power_usage_summary.xml b/res/xml/power_usage_summary.xml
-index ffd9b71..e88964e 100644
+index 2cff972..d93ae07 100644
 --- a/res/xml/power_usage_summary.xml
 +++ b/res/xml/power_usage_summary.xml
-@@ -99,6 +99,19 @@
-         android:title="@*android:string/charging_speed"
-         settings:controller="com.android.settings.fuelgauge.ChargingSpeedPreferenceController" />
+@@ -88,6 +88,19 @@
+             android:summary="%s"
+             android:title="@*android:string/charging_speed"
+             settings:controller="com.android.settings.fuelgauge.ChargingSpeedPreferenceController" />
++
++        <!-- Charging modes, only one of them at a time -->
++        <SwitchPreferenceCompat
++            android:key="smart_charging"
++            android:title="@string/smart_charging_title"
++            android:summary="@string/smart_charging_summary"
++            settings:controller="com.android.settings.fuelgauge.SmartChargingPreferenceController" />
++
++        <SwitchPreferenceCompat
++            android:key="force_fast_charge"
++            android:title="@string/force_fast_charge_title"
++            android:summary="@string/force_fast_charge_summary"
++            settings:controller="com.android.settings.fuelgauge.ForceFastChargePreferenceController" />
+     </com.android.settingslib.widget.UntitledPreferenceCategory>
  
-+    <!-- Charging modes, only one of them at a time -->
-+    <SwitchPreferenceCompat
-+        android:key="smart_charging"
-+        android:title="@string/smart_charging_title"
-+        android:summary="@string/smart_charging_summary"
-+        settings:controller="com.android.settings.fuelgauge.SmartChargingPreferenceController" />
-+
-+    <SwitchPreferenceCompat
-+        android:key="force_fast_charge"
-+        android:title="@string/force_fast_charge_title"
-+        android:summary="@string/force_fast_charge_summary"
-+        settings:controller="com.android.settings.fuelgauge.ForceFastChargePreferenceController" />
-+
-     <com.android.settingslib.widget.FooterPreference
-         android:key="power_usage_footer"
-         android:title="@string/battery_footer_summary"
+     <com.android.settingslib.widget.UntitledPreferenceCategory
 diff --git a/src/com/android/settings/fuelgauge/ChargingModePreferenceController.java b/src/com/android/settings/fuelgauge/ChargingModePreferenceController.java
 new file mode 100644
 index 0000000..4987cd2
@@ -187,6 +187,3 @@ index 0000000..88ff0dc
 +        super(context, key, PROP_SMART_CHARGING, KEY_FORCE_FAST_CHARGE, PROP_FORCE_FAST_CHARGE);
 +    }
 +}
--- 
-2.43.0
-

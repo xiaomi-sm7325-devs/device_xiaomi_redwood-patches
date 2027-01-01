@@ -1,4 +1,4 @@
-From 007add67871b7d7de7fe4c568d9ee034cc4403a9 Mon Sep 17 00:00:00 2001
+From da5d82a5ac885e3f1eb2a86dc7a02adbd45bcfcc Mon Sep 17 00:00:00 2001
 From: suvojeet-sengupta <suvojitsengupta21@gmail.com>
 Date: Fri, 27 Nov 2026 17:18:53 +0000
 Subject: [PATCH] Settings: Add a switch for Low Power Standby
@@ -45,22 +45,22 @@ index d50fe2b..6c946cf 100644
      <string name="network_traffic_title">Network traffic indicator</string>
      <string name="network_traffic_state_summary">Show network speed in the status bar</string>
 diff --git a/res/xml/power_usage_summary.xml b/res/xml/power_usage_summary.xml
-index bfba0b2..ffd9b71 100644
+index e9f9678..2cff972 100644
 --- a/res/xml/power_usage_summary.xml
 +++ b/res/xml/power_usage_summary.xml
-@@ -66,6 +66,12 @@
-             android:title="@string/smart_battery_manager_title"
+@@ -67,6 +67,12 @@
              settings:controller="com.android.settings.fuelgauge.batterytip.BatteryManagerPreferenceController"
              settings:keywords="@string/keywords_battery_adaptive_preferences" />
-+
+ 
 +        <SwitchPreferenceCompat
 +            android:key="low_power_standby"
 +            android:title="@string/low_power_standby_title"
 +            android:summary="@string/low_power_standby_summary"
 +            settings:controller="com.android.settings.fuelgauge.LowPowerStandbyPreferenceController" />
-     </com.android.settingslib.widget.UntitledPreferenceCategory>
- 
-     <com.android.settingslib.widget.UntitledPreferenceCategory
++
+         <Preference
+             android:key="charging_control"
+             android:title="@string/charging_control_title"
 diff --git a/src/com/android/settings/fuelgauge/LowPowerStandbyPreferenceController.java b/src/com/android/settings/fuelgauge/LowPowerStandbyPreferenceController.java
 new file mode 100644
 index 0000000..1197220
@@ -111,6 +111,3 @@ index 0000000..1197220
 +        return R.string.menu_key_battery;
 +    }
 +}
--- 
-2.43.0
-
